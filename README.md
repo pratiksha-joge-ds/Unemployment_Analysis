@@ -88,6 +88,28 @@ Unemployment_Analysis/
 - 🌐 Interactive Streamlit dashboard.
 - 🧪 Unit testing for analytical functions.
 
+
+## 📸 Project Dashboard Preview
+
+### 1. Overview
+![Dashboard Overview](images/dashboard_overview.png)
+
+### 2. State Analysis
+![State Analysis](images/state_analysis.png)
+
+### 3. Regional Analysis
+![Regional Analysis](images/regional_analysis.png)
+
+### 4. COVID-19 Impact
+![COVID-19 Impact](images/covid19_impact.png)
+
+### 5. Statistical Analysis
+![Statistical Analysis](images/statistical_analysis.png)
+
+### 6. Dataset Explorer
+![Dataset Explorer](images/dataset_explorer.png)
+
+
 ## 📈 Key Findings
 
 - Average unemployment during the selected pre-COVID period (January–March 2020) was approximately **10.20%**.
@@ -103,7 +125,7 @@ Unemployment_Analysis/
 ### 1️⃣ Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/pratiksha-joge-ds/Unemployment_Analysis.git
 ```
 
 ### 2️⃣ Open the Project Folder
