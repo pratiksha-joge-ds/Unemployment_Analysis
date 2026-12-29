@@ -1,0 +1,11 @@
+Region,count,mean,std,min,max,Range,Coefficient_of_Variation,Category
+Puducherry,26,10.22,24.11,0.0,76.74,76.74,235.99,Most Volatile
+Jharkhand,28,20.58,16.67,5.01,70.17,65.16,81.0,Most Volatile
+Tamil Nadu,28,9.28,14.46,0.89,53.19,52.3,155.7,Most Volatile
+Bihar,28,18.92,12.63,8.87,58.77,49.9,66.79,Most Volatile
+Himachal Pradesh,28,18.54,9.61,1.12,50.0,48.88,51.82,Most Volatile
+Assam,26,6.43,3.01,0.0,11.17,11.17,46.8,Most Stable
+Uttarakhand,27,6.58,3.32,1.63,17.36,15.73,50.45,Most Stable
+West Bengal,28,8.12,3.87,3.78,18.43,14.65,47.58,Most Stable
+Meghalaya,27,4.8,4.1,0.24,17.39,17.15,85.49,Most Stable
+Gujarat,28,6.66,4.68,1.41,25.94,24.53,70.26,Most Stable

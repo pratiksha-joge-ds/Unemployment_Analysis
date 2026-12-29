@@ -1,0 +1,9 @@
+Metric,Value
+Number of Regions,5.0
+ANOVA F-Statistic,5.0433
+ANOVA P-Value,0.000624
+Kruskal-Wallis Statistic,43.971
+Kruskal-Wallis P-Value,6.5055165796081875e-09
+Levene P-Value,0.248421
+Significant Pairwise Comparisons,4.0
+Total Pairwise Comparisons,10.0

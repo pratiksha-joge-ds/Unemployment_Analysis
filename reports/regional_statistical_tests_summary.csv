@@ -1,0 +1,5 @@
+Test,Statistic,P_Value,Conclusion
+One-Way ANOVA,5.043263398243598,0.0006244831391311786,Significant regional mean differences
+Shapiro-Wilk Normality,See individual regional results,See individual regional results,Normality assumption not supported
+Levene's Test,1.3594594538985718,0.24842064363407307,Equal variance assumption not rejected
+Kruskal-Wallis,43.97095587589921,6.5055165796081875e-09,Significant regional distribution differences
