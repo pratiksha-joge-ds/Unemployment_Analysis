@@ -8,124 +8,164 @@ st.set_page_config(
     page_icon="📊",
     layout="wide"
 )
-# PROFESSIONAL DASHBOARD THEME
 
+# DASHBOARD THEME (indigo and violet, with a saffron accent)
 st.markdown("""
 <style>
-
-.stApp {
-    background-color: #F8F6FF;
+:root {
+    --ink: #1E1B4B;
+    --muted: #5B5785;
+    --indigo: #3730A3;
+    --violet: #7C3AED;
+    --saffron: #F59E0B;
+    --mist: #F6F5FD;
+    --line: #E3E0F5;
 }
 
+.stApp { background: var(--mist); color: var(--ink); }
+[data-testid="stHeader"] { background: transparent; }
+.block-container { max-width: 1250px; padding-top: 3.5rem; }
+
+h1, h2, h3 { color: var(--ink); letter-spacing: -0.02em; }
+.stApp h3 {
+    font-size: 1.25rem;
+    border-left: 4px solid var(--saffron);
+    padding: 2px 0 2px 12px;
+    margin-top: 0.8rem;
+}
+[data-testid="stMain"] p, [data-testid="stWidgetLabel"] p { color: var(--ink); }
+
+/* PAGE HEADER BANNER */
+.hero {
+    background:
+        radial-gradient(circle at 92% 10%, rgba(245,158,11,0.45), transparent 32%),
+        linear-gradient(120deg, #1E1B4B 0%, #3730A3 55%, #7C3AED 100%);
+    border-radius: 20px;
+    padding: 30px 34px;
+    margin-bottom: 22px;
+    box-shadow: 0 14px 30px rgba(55,48,163,0.22);
+}
+.stApp .hero h1 { color: #FFFFFF; font-size: 2.1rem; padding: 0; margin: 0; }
+[data-testid="stMain"] .hero p { color: #E0E7FF; margin: 8px 0 0; font-size: 1rem; }
+
+/* SIDEBAR */
 [data-testid="stSidebar"] {
-    background-color: #EEE8FF;
+    background: linear-gradient(180deg, #1E1B4B 0%, #312E81 100%);
 }
-
-[data-testid="stSidebar"] h1 {
-    color: #5E35B1;
-}
-
-h1, h2, h3 {
-    color: #4527A0;
-}
-
-.stMetric {
-    background-color: white;
-    padding: 15px;
+[data-testid="stSidebar"] h1 { color: #FFFFFF; font-size: 1.35rem; }
+[data-testid="stSidebar"] p { color: #E0E7FF; }
+[data-testid="stSidebar"] [role="radiogroup"] { gap: 6px; }
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    width: 100%;
+    padding: 10px 12px;
     border-radius: 12px;
-    border: 1px solid #E0D7F5;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: rgba(255,255,255,0.10);
+    transform: translateX(3px);
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background: linear-gradient(90deg, #7C3AED, #6D28D9);
+    border-color: #A78BFA;
+    box-shadow: inset 4px 0 0 var(--saffron);
 }
 
-.stButton button {
-    background-color: #9575CD;
-    color: white;
-    border-radius: 8px;
-}
-/* SIDEBAR NAVIGATION */
-
-[data-testid="stSidebar"] {
-    background-color: #EEE8FF;
-    border-right: 2px solid #D8CCF2;
-}
-
-[data-testid="stSidebar"] .stRadio label {
-    color: #4527A0;
-    font-weight: 600;
-    padding: 8px;
-}
-
-[data-testid="stSidebar"] h1 {
-    color: #5E35B1;
-    font-weight: 700;
-}
-/* KPI CARD DESIGN */
-
+/* KPI CARDS */
 [data-testid="stMetric"] {
-    background: linear-gradient(135deg, #FFFFFF, #F0E9FF);
-    padding: 20px;
-    border-radius: 15px;
-    border: 1px solid #D8CCF2;
-    box-shadow: 0 4px 10px rgba(94, 53, 177, 0.08);
+    background: #FFFFFF;
+    padding: 18px 20px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--violet);
+    box-shadow: 0 6px 16px rgba(30,27,75,0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-
-[data-testid="stMetricLabel"] {
-    color: #6A4C93;
-    font-weight: 600;
+[data-testid="stMetric"]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(55,48,163,0.14);
 }
-
+[data-testid="stMetricLabel"] p { color: var(--muted); font-weight: 600; }
 [data-testid="stMetricValue"] {
-    color: #4527A0;
-    font-weight: 700;
+    color: var(--indigo);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
 }
-/* CHART CONTAINER DESIGN */
 
-[data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:has([data-testid="stVegaLiteChart"]),
-[data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:has([data-testid="stArrowVegaLiteChart"]) {
-    background-color: #FFFFFF;
-    padding: 15px;
-    border-radius: 14px;
-    border: 1px solid #E0D7F5;
-    box-shadow: 0 3px 8px rgba(94, 53, 177, 0.06);
+/* CHART AND CONTENT PANELS */
+[data-testid="stVegaLiteChart"], [data-testid="stArrowVegaLiteChart"] {
+    background: #FFFFFF;
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    box-shadow: 0 6px 16px rgba(30,27,75,0.05);
 }
-/* DATA TABLE DESIGN */
 
+/* TABLES AND NOTICES */
 [data-testid="stDataFrame"] {
-    border: 1px solid #D8CCF2;
-    border-radius: 12px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
     overflow: hidden;
+    box-shadow: 0 6px 16px rgba(30,27,75,0.05);
+}
+[data-testid="stAlert"] {
+    border-radius: 14px;
+    border: 1px solid #C7D2FE;
+    background: #EEF2FF;
 }
 
-[data-testid="stDataFrame"] th {
-    background-color: #EDE7F6;
-    color: #4527A0;
-    font-weight: 700;
+/* DROPDOWNS AND BUTTONS */
+[data-baseweb="select"] > div {
+    background: #FFFFFF;
+    color: var(--ink);
+    border-radius: 12px;
+    border-color: #C4B5FD;
 }
-
-[data-testid="stDataFrame"] td {
-    color: #333333;
-}
-/* PROFESSIONAL BUTTON DESIGN */
-
-.stButton button,
 .stDownloadButton button {
-    background: linear-gradient(135deg, #9575CD, #7E57C2);
-    color: white;
+    background: linear-gradient(135deg, #7C3AED, #4338CA);
     border: none;
-    border-radius: 10px;
-    padding: 8px 18px;
+    border-radius: 12px;
+    padding: 10px 24px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stDownloadButton button p, [data-testid="stMain"] .stDownloadButton p {
+    color: #FFFFFF;
     font-weight: 600;
-    transition: 0.3s ease;
+}
+.stDownloadButton button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(67,56,202,0.30);
+}
+.stDownloadButton button:focus-visible { outline: 3px solid var(--saffron); }
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 4px 0 12px;
 }
 
-.stButton button:hover,
-.stDownloadButton button:hover {
-    background: linear-gradient(135deg, #7E57C2, #673AB7);
-    color: white;
-    border: none;
-    box-shadow: 0 4px 10px rgba(94, 53, 177, 0.2);
+@media (max-width: 640px) {
+    .hero { padding: 22px 20px; }
+    .stApp .hero h1 { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
 }
 </style>
 """, unsafe_allow_html=True)
+
+CHART_COLOR = "#7C3AED"
+
+
+def page_header(title, subtitle):
+    """Draw the gradient banner at the top of a page."""
+    st.markdown(
+        f'<div class="hero"><h1>{title}</h1><p>{subtitle}</p></div>',
+        unsafe_allow_html=True
+    )
+
 
 # LOAD DATASETS
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -145,69 +185,75 @@ df1["Date"] = pd.to_datetime(df1["Date"])
 st.sidebar.title("📊 Unemployment Analysis")
 st.sidebar.caption("India Labour Market Dashboard")
 
+NAV_ICONS = {
+    "Overview": "🏠",
+    "State Analysis": "📍",
+    "Regional Analysis": "🌍",
+    "COVID-19 Impact": "🦠",
+    "Statistical Analysis": "🧮",
+    "Dataset Explorer": "📁"
+}
+
 page = st.sidebar.radio(
     "Navigate",
-    [
-        "Overview",
-        "State Analysis",
-        "Regional Analysis",
-        "COVID-19 Impact",
-        "Statistical Analysis",
-        "Dataset Explorer"
-    ]
+    list(NAV_ICONS),
+    format_func=lambda name: f"{NAV_ICONS[name]}  {name}"
 )
 
 # OVERVIEW PAGE
 if page == "Overview":
 
-    st.title("🇮🇳 Unemployment Analysis in India")
-    st.caption("National Labour Market Overview")
+    page_header("🇮🇳 Unemployment Analysis in India", "National Labour Market Overview")
 
     col1, col2, col3, col4 = st.columns(4)
 
     col1.metric(
-        "Dataset 1 Average",
+        "📘 Dataset 1 Average",
         f"{df1['Estimated Unemployment Rate (%)'].mean():.2f}%"
     )
 
     col2.metric(
-        "Dataset 2 Average",
+        "📗 Dataset 2 Average",
         f"{df2['Estimated Unemployment Rate (%)'].mean():.2f}%"
     )
 
     col3.metric(
-        "Urban Unemployment",
+        "🏙️ Urban Unemployment",
         f"{df1[df1['Area'] == 'Urban']['Estimated Unemployment Rate (%)'].mean():.2f}%"
     )
 
     col4.metric(
-        "Rural Unemployment",
+        "🌾 Rural Unemployment",
         f"{df1[df1['Area'] == 'Rural']['Estimated Unemployment Rate (%)'].mean():.2f}%"
     )
 
-    st.subheader("Urban vs Rural Comparison")
+    left, right = st.columns([1, 2], gap="large")
 
-    area_data = df1.groupby("Area")[
-        "Estimated Unemployment Rate (%)"
-    ].mean()
+    with left:
+        st.subheader("Urban vs Rural Comparison")
 
-    st.bar_chart(area_data, color="#9575CD")
+        area_data = df1.groupby("Area")[
+            "Estimated Unemployment Rate (%)"
+        ].mean()
 
-    st.subheader("Monthly Unemployment Trend")
+        st.bar_chart(area_data, color=CHART_COLOR, height=360)
 
-    monthly_data = df1.groupby(
-        df1["Date"].dt.to_period("M")
-    )["Estimated Unemployment Rate (%)"].mean()
+    with right:
+        st.subheader("Monthly Unemployment Trend")
 
-    monthly_data.index = monthly_data.index.astype(str)
+        monthly_data = df1.groupby(
+            df1["Date"].dt.to_period("M")
+        )["Estimated Unemployment Rate (%)"].mean()
 
-    st.line_chart(monthly_data, color="#9575CD")
+        monthly_data.index = monthly_data.index.astype(str)
+
+        st.line_chart(monthly_data, color=CHART_COLOR, height=360)
 
 
 # STATE ANALYSIS PAGE
 elif page == "State Analysis":
 
-    st.title("📍 State-wise Unemployment Analysis")
+    page_header("📍 State-wise Unemployment Analysis", "Compare states and follow each one over time")
 
     state_analysis = df1.groupby("Region")[
         "Estimated Unemployment Rate (%)"
@@ -224,36 +270,41 @@ elif page == "State Analysis":
 
     st.bar_chart(
         top_states.set_index("Region"),
-        color="#9575CD"
+        color=CHART_COLOR,
+        height=400
     )
 
     st.subheader("Explore Individual States")
 
-    selected_state = st.selectbox(
-        "Select State",
-        sorted(df1["Region"].unique())
-    )
+    selector_col, metric_col = st.columns([2, 1], gap="large")
+
+    with selector_col:
+        selected_state = st.selectbox(
+            "Select State",
+            sorted(df1["Region"].unique())
+        )
 
     selected_data = df1[
         df1["Region"] == selected_state
     ]
 
+    metric_col.metric(
+        "Average Unemployment",
+        f"{selected_data['Estimated Unemployment Rate (%)'].mean():.2f}%"
+    )
+
     st.line_chart(
         selected_data.set_index("Date")[
             "Estimated Unemployment Rate (%)"
         ],
-        color="#9575CD"
-    )
-
-    st.metric(
-        "Average Unemployment",
-        f"{selected_data['Estimated Unemployment Rate (%)'].mean():.2f}%"
+        color=CHART_COLOR,
+        height=360
     )
 
 # REGIONAL ANALYSIS PAGE
 elif page == "Regional Analysis":
 
-    st.title("🌍 Regional Unemployment Analysis")
+    page_header("🌍 Regional Unemployment Analysis", "Unemployment, employment and labour participation by region")
 
     regional_data = df2.groupby("Region.1").agg({
         "Estimated Unemployment Rate (%)": "mean",
@@ -272,22 +323,27 @@ elif page == "Regional Analysis":
         regional_data.set_index("Region.1")[
             "Estimated Unemployment Rate (%)"
         ],
-        color="#9575CD"
+        color=CHART_COLOR,
+        height=400
     )
 
     st.subheader("Complete Regional Comparison")
 
     st.dataframe(
         regional_data,
-        use_container_width=True
+        use_container_width=True,
+        hide_index=False
     )
-    # COVID-19 IMPACT PAGE
+
+# COVID-19 IMPACT PAGE
 elif page == "COVID-19 Impact":
 
-    st.title("🦠 COVID-19 Impact on Unemployment")
+    page_header("🦠 COVID-19 Impact on Unemployment", "Before and during the lockdown period")
 
+    # CORRECTED PRE-COVID DATE FILTER: JANUARY TO MARCH 2020
     pre_covid = df1[
-        df1["Date"].dt.month.isin([1, 2, 3])
+        (df1["Date"] >= "2020-01-01") &
+        (df1["Date"] <= "2020-03-31")
     ]["Estimated Unemployment Rate (%)"].mean()
 
     lockdown = df1[
@@ -298,14 +354,16 @@ elif page == "COVID-19 Impact":
     col1, col2 = st.columns(2)
 
     col1.metric(
-        "Pre-COVID Unemployment",
+        "🗓️ Pre-COVID Unemployment",
         f"{pre_covid:.2f}%"
     )
 
+    # "inverse" colours a rise in unemployment red instead of green
     col2.metric(
-        "Lockdown Unemployment",
+        "🔒 Lockdown Unemployment",
         f"{lockdown:.2f}%",
-        f"{lockdown - pre_covid:.2f} percentage points"
+        f"{lockdown - pre_covid:.2f} percentage points",
+        delta_color="inverse"
     )
 
     st.subheader("Pre-COVID vs Lockdown Comparison")
@@ -315,16 +373,18 @@ elif page == "COVID-19 Impact":
         index=["Pre-COVID", "Lockdown"]
     )
 
-    st.bar_chart(comparison, color="#9575CD")
+    st.bar_chart(comparison, color=CHART_COLOR, height=380)
 
     st.info(
         "The observed increase shows an association with the lockdown period. "
-        "It does not independently establish that COVID-19 caused the entire increase."
+        "It does not independently establish that COVID-19 caused the entire increase.",
+        icon="ℹ️"
     )
-    # STATISTICAL ANALYSIS PAGE
+
+# STATISTICAL ANALYSIS PAGE
 elif page == "Statistical Analysis":
 
-    st.title("📊 Advanced Statistical Analysis")
+    page_header("📊 Advanced Statistical Analysis", "Hypothesis tests and effect size")
 
     st.subheader("Urban vs Rural: Welch's T-Test")
 
@@ -335,7 +395,8 @@ elif page == "Statistical Analysis":
 
     st.info(
         "The difference between Urban and Rural unemployment "
-        "is statistically significant, with a small effect size."
+        "is statistically significant, with a small effect size.",
+        icon="💡"
     )
 
     st.divider()
@@ -349,7 +410,8 @@ elif page == "Statistical Analysis":
 
     st.info(
         "Statistical tests indicate significant differences "
-        "in unemployment distributions across regions."
+        "in unemployment distributions across regions.",
+        icon="💡"
     )
 
     st.divider()
@@ -377,16 +439,19 @@ elif page == "Statistical Analysis":
         ]
     })
 
+    # Fixed format so very small p-values do not display as zero
     st.dataframe(
         statistical_summary,
-        use_container_width=True
+        use_container_width=True,
+        column_config={
+            "P-Value": st.column_config.NumberColumn(format="%.10f")
+        }
     )
-    # DATASET EXPLORER PAGE
+
+# DATASET EXPLORER PAGE
 elif page == "Dataset Explorer":
 
-    st.title("📁 Dataset Explorer")
-
-    st.write("Explore and download the cleaned unemployment datasets.")
+    page_header("📁 Dataset Explorer", "Explore and download the cleaned unemployment datasets.")
 
     dataset_choice = st.selectbox(
         "Select Dataset",
@@ -404,14 +469,16 @@ elif page == "Dataset Explorer":
 
         st.dataframe(
             df1,
-            use_container_width=True
+            use_container_width=True,
+            height=450
         )
 
         st.download_button(
             "Download Dataset 1",
             data=df1.to_csv(index=False).encode("utf-8"),
             file_name="unemployment_india_cleaned.csv",
-            mime="text/csv"
+            mime="text/csv",
+            icon="⬇️"
         )
 
     else:
@@ -422,15 +489,21 @@ elif page == "Dataset Explorer":
 
         st.dataframe(
             df2,
-            use_container_width=True
+            use_container_width=True,
+            height=450
         )
 
         st.download_button(
             "Download Dataset 2",
             data=df2.to_csv(index=False).encode("utf-8"),
             file_name="unemployment_rate_2020_cleaned.csv",
-            mime="text/csv"
+            mime="text/csv",
+            icon="⬇️"
         )
+
 # FOOTER
 st.divider()
-st.caption("Unemployment Analysis with Python | Portfolio Project")
+st.markdown(
+    '<div class="footer">Unemployment Analysis with Python | Portfolio Project</div>',
+    unsafe_allow_html=True
+)
