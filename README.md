@@ -2,9 +2,19 @@
 
 An advanced Data Analytics project focused on analyzing unemployment trends in India, identifying regional and state-wise patterns, studying the impact of the COVID-19 lockdown period, and generating meaningful insights using Python.
 
+The project also includes an experimental unemployment forecasting model and an interactive Streamlit dashboard.
+
+## 🌐 Live Dashboard
+
+**Explore the deployed application:**
+
+[🚀 Unemployment Analysis – Live Dashboard](https://unemployment-analysis-pratiksha.streamlit.app/)
+
 ## 📌 Project Overview
 
-This project explores unemployment trends in India using two unemployment datasets. It includes data cleaning, exploratory data analysis (EDA), statistical hypothesis testing, visualizations, automated business insights, and an interactive Streamlit dashboard.
+This project explores unemployment trends in India using unemployment datasets. It includes data cleaning, exploratory data analysis (EDA), statistical hypothesis testing, visualizations, automated business insights, and an interactive Streamlit dashboard.
+
+An additional forecasting module uses Linear Regression to generate experimental future unemployment estimates and evaluate predictions against actual observations.
 
 The main goal is to understand unemployment patterns across states, regions, and urban-rural areas.
 
@@ -17,6 +27,7 @@ The main goal is to understand unemployment patterns across states, regions, and
 - Perform statistical hypothesis testing.
 - Identify regional differences and state-level volatility.
 - Generate data-driven business insights.
+- Develop an experimental unemployment forecasting model.
 - Build an interactive dashboard for exploring results.
 
 ## 🛠️ Technologies Used
@@ -30,8 +41,9 @@ The main goal is to understand unemployment patterns across states, regions, and
 | 🎨 Seaborn | Statistical visualizations |
 | 📉 SciPy | Statistical hypothesis testing |
 | 📈 Statsmodels | Statistical analysis |
+| 🤖 Scikit-learn | Linear Regression forecasting and evaluation |
 | 🌐 Streamlit | Interactive dashboard |
-| 📓 Jupyter Notebook | Data analysis |
+| 📓 Jupyter Notebook | Data analysis and experimentation |
 | 🔗 Git & GitHub | Version control and project hosting |
 
 ## 📁 Project Structure
@@ -40,31 +52,45 @@ The main goal is to understand unemployment patterns across states, regions, and
 Unemployment_Analysis/
 │
 ├── dashboard/
-│   └── app.py
+│   ├── app.py
+│   └── app_backup.py
 │
 ├── dataset/
 │   ├── raw/
 │   └── processed/
 │
 ├── images/
+│   ├── dashboard_overview.png
+│   ├── state_analysis.png
+│   ├── regional_analysis.png
+│   ├── covid19_impact.png
+│   ├── statistical_analysis.png
+│   └── dataset_explorer.png
+│
+├── screenshots/
+│   ├── forecasting_dashboard.png
+│   ├── actual_vs_predicted.png
+│   └── forecast_results.png
 │
 ├── notebooks/
-│   └── unemployment_analysis.ipynb
+│   ├── unemployment_analysis.ipynb
+│   └── unemployment_forecasting.ipynb
+│
+├── outputs/
 │
 ├── reports/
-│   ├── Unemployment_Analysis_Report.md
-│   └── Analysis Results CSV Files
 │
 ├── src/
 │   ├── __init__.py
-│   ├── data_cleaning.py
 │   ├── analysis.py
+│   ├── data_cleaning.py
 │   └── visualization.py
 │
 ├── tests/
 │   └── test_analysis.py
 │
 ├── .gitignore
+├── .gitattributes
 ├── requirements.txt
 └── README.md
 ```
@@ -85,30 +111,50 @@ Unemployment_Analysis/
   - Shapiro-Wilk Normality Test
 - 📉 State unemployment volatility analysis.
 - 💡 Automated business insights.
+- 🔮 Unemployment forecasting using Linear Regression.
+- 📊 Actual vs Predicted comparison.
+- 📏 Model evaluation using MAE and RMSE.
 - 🌐 Interactive Streamlit dashboard.
+- 📂 Dataset explorer with CSV download.
 - 🧪 Unit testing for analytical functions.
 
+## 📸 Project Dashboard Screenshots
 
-## 📸 Project Dashboard Preview
+### 1. Dashboard Overview
 
-### 1. Overview
 ![Dashboard Overview](images/dashboard_overview.png)
 
 ### 2. State Analysis
+
 ![State Analysis](images/state_analysis.png)
 
 ### 3. Regional Analysis
+
 ![Regional Analysis](images/regional_analysis.png)
 
 ### 4. COVID-19 Impact
+
 ![COVID-19 Impact](images/covid19_impact.png)
 
 ### 5. Statistical Analysis
+
 ![Statistical Analysis](images/statistical_analysis.png)
 
 ### 6. Dataset Explorer
+
 ![Dataset Explorer](images/dataset_explorer.png)
 
+### 7. Forecasting Dashboard
+
+![Forecasting Dashboard](screenshots/forecasting_dashboard.png)
+
+### 8. Actual vs Predicted Comparison
+
+![Actual vs Predicted](screenshots/actual_vs_predicted.png)
+
+### 9. Future Forecast Results
+
+![Forecast Results](screenshots/forecast_results.png)
 
 ## 📈 Key Findings
 
@@ -118,29 +164,51 @@ Unemployment_Analysis/
 - Urban unemployment was higher than rural unemployment in the analyzed dataset.
 - Statistical tests identified significant differences in unemployment patterns across selected groups and regions.
 
-> **Note:** These findings describe the analyzed datasets. The COVID-period comparison is observational and does not independently establish causation.
+### 🔮 Forecasting Results
+
+A Linear Regression baseline model was developed using monthly unemployment observations.
+
+The forecasting experiment used:
+
+- 14 monthly observations.
+- First 10 observations for training.
+- Last 4 observations for testing.
+- MAE (Mean Absolute Error): approximately **7.5**.
+- RMSE (Root Mean Squared Error): approximately **9.92**.
+
+The model was also used to generate experimental estimates for the next three months in the available dataset:
+
+| Forecast Month | Forecasted Unemployment Rate |
+|---|---:|
+| July 2020 | 10.56% |
+| August 2020 | 10.67% |
+| September 2020 | 10.78% |
+
+**Forecasting Limitation:** The forecasting experiment uses a very small dataset of only 14 monthly observations. The baseline Linear Regression model does not capture the sudden COVID-19 unemployment spike effectively. Therefore, these forecasts are experimental estimates and should not be treated as reliable long-term predictions.
+
+**Note:** The COVID-period comparison is observational and does not independently establish causation.
 
 ## ⚙️ Installation and Setup
 
-### 1️⃣ Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/pratiksha-joge-ds/Unemployment_Analysis.git
 ```
 
-### 2️⃣ Open the Project Folder
+### 2. Open the Project Folder
 
 ```bash
 cd Unemployment_Analysis
 ```
 
-### 3️⃣ Create a Virtual Environment
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-### 4️⃣ Activate the Virtual Environment
+### 4. Activate the Virtual Environment
 
 For Windows:
 
@@ -148,7 +216,7 @@ For Windows:
 .venv\Scripts\activate
 ```
 
-### 5️⃣ Install Required Libraries
+### 5. Install Required Libraries
 
 ```bash
 pip install -r requirements.txt
@@ -164,14 +232,15 @@ streamlit run dashboard/app.py
 
 The interactive dashboard will open in your web browser.
 
-### 🌟 Dashboard Features
+### 🌟 Dashboard Modules
 
-- 📊 Overview and key performance indicators
-- 📍 State-wise unemployment analysis
-- 🌎 Regional analysis
-- 🦠 COVID-19 impact analysis
-- 📉 Statistical analysis results
-- 📂 Dataset explorer with CSV download
+- 📊 Overview and key performance indicators.
+- 📍 State-wise unemployment analysis.
+- 🌎 Regional analysis.
+- 🦠 COVID-19 impact analysis.
+- 📉 Statistical analysis results.
+- 🔮 Unemployment forecasting.
+- 📂 Dataset explorer with CSV download.
 
 ## 🧪 Run Unit Tests
 
@@ -183,27 +252,25 @@ Execute the following command:
 
 ## 📄 Detailed Project Report
 
-For complete methodology, statistical results, findings, business recommendations, and references, refer to:
+For complete methodology, statistical results, findings, business recommendations, and references, refer to the project report in the `reports/` directory.
 
-`reports/Unemployment_Analysis_Report.md`
-
-## 🔮 Future Scope
+## 🚀 Future Scope
 
 - Integrate real-time unemployment datasets.
-- Add predictive machine learning models.
-- Develop interactive time-series forecasting.
+- Experiment with more advanced time-series forecasting models.
 - Expand regional and demographic analysis.
-- Improve dashboard functionality and visualizations.
+- Improve forecasting accuracy with larger datasets.
+- Enhance dashboard functionality and visualizations.
 
 ## 👩‍💻 Author
 
 **Pratiksha Joge**
 
-🎓 B.Sc. Data Science | Aspiring Data Analyst
+🎓 B.Sc. Data Science | Aspiring Data Analysts
 
-##  Acknowledgements
+## Acknowledgements
 
-This project was developed as part of a Data Analytics portfolio project using Python and open-source data analysis tools.
+This project was developed as part of a Data Science  portfolio project using Python and open-source data analysis tools.
 
 ---
 
