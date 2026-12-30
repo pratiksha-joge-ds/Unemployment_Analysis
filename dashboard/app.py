@@ -191,6 +191,7 @@ NAV_ICONS = {
     "Regional Analysis": "🌍",
     "COVID-19 Impact": "🦠",
     "Statistical Analysis": "🧮",
+    "Forecasting": "📈",
     "Dataset Explorer": "📁"
 }
 
@@ -447,7 +448,125 @@ elif page == "Statistical Analysis":
             "P-Value": st.column_config.NumberColumn(format="%.10f")
         }
     )
+# FORECASTING PAGE
+elif page == "Forecasting":
 
+    page_header(
+        "📈 Unemployment Rate Forecasting",
+        "Historical trends, model evaluation and future predictions"
+    )
+
+    # Load forecasting results
+    OUTPUT_PATH = BASE_DIR / "outputs"
+
+    forecast_df = pd.read_csv(
+        OUTPUT_PATH / "unemployment_forecast.csv"
+    )
+
+    comparison_df = pd.read_csv(
+        OUTPUT_PATH / "actual_vs_predicted.csv"
+    )
+
+    monthly_df = pd.read_csv(
+        OUTPUT_PATH / "monthly_unemployment_trend.csv"
+    )
+
+    # Convert dates
+    forecast_df["Date"] = pd.to_datetime(forecast_df["Date"])
+    comparison_df["Date"] = pd.to_datetime(comparison_df["Date"])
+    monthly_df["Date"] = pd.to_datetime(monthly_df["Date"])
+
+    # Calculate model performance
+    errors = (
+        comparison_df["Actual Unemployment Rate"]
+        - comparison_df["Predicted Unemployment Rate"]
+    )
+
+    mae = errors.abs().mean()
+    rmse = (errors.pow(2).mean()) ** 0.5
+
+    # Model performance metrics
+    col1, col2 = st.columns(2)
+
+    col1.metric("Mean Absolute Error (MAE)", f"{mae:.2f}")
+    col2.metric("Root Mean Squared Error (RMSE)", f"{rmse:.2f}")
+
+    st.divider()
+
+    # Historical and future forecast chart
+    st.subheader("Historical Trend and Future Forecast")
+
+    historical = monthly_df.set_index("Date")[
+        "Estimated Unemployment Rate (%)"
+    ]
+
+    future = forecast_df.set_index("Date")[
+        "Forecasted Unemployment Rate (%)"
+    ]
+
+    chart_data = pd.concat(
+        [historical, future],
+        axis=1
+    )
+
+    chart_data.columns = [
+        "Historical Unemployment Rate",
+        "Forecasted Unemployment Rate"
+    ]
+
+    st.line_chart(
+        chart_data,
+        color=["#7C3AED", "#F59E0B"],
+        height=400
+    )
+
+    st.divider()
+
+    # Actual vs predicted comparison
+    st.subheader("Actual vs Predicted Values")
+
+    actual_predicted = comparison_df.set_index("Date")[
+        [
+            "Actual Unemployment Rate",
+            "Predicted Unemployment Rate"
+        ]
+    ]
+
+    st.line_chart(
+        actual_predicted,
+        color=["#7C3AED", "#F59E0B"],
+        height=350
+    )
+
+    st.dataframe(
+        comparison_df,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.divider()
+
+    # Future forecast table
+    st.subheader("Future Unemployment Forecast")
+
+    st.dataframe(
+        forecast_df,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.download_button(
+        "⬇️ Download Forecast Results",
+        data=forecast_df.to_csv(index=False).encode("utf-8"),
+        file_name="unemployment_forecast.csv",
+        mime="text/csv"
+    )
+
+    st.info(
+        "This is an experimental baseline forecast using Linear "
+        "Regression on only 14 monthly observations. "
+        "It should not be interpreted as a reliable long-term prediction."
+    )
 # DATASET EXPLORER PAGE
 elif page == "Dataset Explorer":
 

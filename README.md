@@ -201,7 +201,7 @@ For complete methodology, statistical results, findings, business recommendation
 
 🎓 B.Sc. Data Science | Aspiring Data Analyst
 
-## 🙏 Acknowledgements
+##  Acknowledgements
 
 This project was developed as part of a Data Analytics portfolio project using Python and open-source data analysis tools.
 
