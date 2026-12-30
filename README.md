@@ -145,16 +145,13 @@ Unemployment_Analysis/
 ![Dataset Explorer](images/dataset_explorer.png)
 
 ### 7. Forecasting Dashboard
-
-![Forecasting Dashboard](screenshots/forecasting_dashboard.png)
+![Forecasting Dashboard](images/Forecasting_dashboard.png)
 
 ### 8. Actual vs Predicted Comparison
+![Actual vs Predicted](images/actual_vs_predicted.png)
 
-![Actual vs Predicted](screenshots/actual_vs_predicted.png)
-
-### 9. Future Forecast Results
-
-![Forecast Results](screenshots/forecast_results.png)
+### 9. Forecast Results
+![Forecast Results](images/Forecast_results.png)
 
 ## 📈 Key Findings
 
