@@ -620,9 +620,37 @@ elif page == "Dataset Explorer":
             icon="⬇️"
         )
 
+
+
 # FOOTER
 st.divider()
-st.markdown(
-    '<div class="footer">Unemployment Analysis with Python | Portfolio Project</div>',
-    unsafe_allow_html=True
-)
+
+st.markdown("""
+<div style="
+    text-align: center;
+    padding: 20px;
+    margin-top: 10px;
+    color: #5B5785;
+    font-size: 14px;
+">
+    <strong style="font-size: 18px; color: #3730A3;">
+        Created with 💜 by Pratiksha Joge
+    </strong>
+    <br>
+    Data Science & Analytics Enthusiast
+    <br><br>
+    <a href="https://github.com/pratiksha-joge-ds/Unemployment_Analysis"
+       target="_blank"
+       style="
+           color: #7C3AED;
+           font-weight: 600;
+           text-decoration: none;
+       ">
+       💻 View GitHub Repository
+    </a>
+    <br><br>
+    Unemployment Analysis with Python | Portfolio Project
+</div>
+""", unsafe_allow_html=True)
+
+st.divider()
